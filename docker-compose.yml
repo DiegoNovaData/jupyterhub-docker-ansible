@@ -1,0 +1,14 @@
+services:
+  hub:
+    build: ./docker/hub
+    container_name: jupyterhub
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # lets the hub create user containers
+    networks:
+      - jupyterhub-net
+
+networks:
+  jupyterhub-net:
+    name: "jupyter-net"
